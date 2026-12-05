@@ -39,18 +39,12 @@ namespace eclipse::gui {
             config::setIfEmpty("themeIndex", getDefaultThemeIndex(themes));
             loadTheme(themes[config::get<int>("themeIndex", 0)].path);
         }
-    }
-
     void ThemeManager::setDefaults() {
-#ifdef GEODE_IS_DESKTOP
         m_renderer = RendererType::ImGui;
         m_layoutMode = imgui::LayoutMode::Tabbed;
-#else
-        m_renderer = RendererType::Cocos2d;
-        m_layoutMode = imgui::LayoutMode::Panel;
-#endif
 
         m_componentTheme = imgui::ComponentTheme::MegaHack;
+        m_schemaVersion = THEME_SCHEMA_VERSION;
         m_schemaVersion = THEME_SCHEMA_VERSION;
 
         m_uiScale = 1.f;
