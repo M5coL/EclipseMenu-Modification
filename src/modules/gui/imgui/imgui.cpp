@@ -122,6 +122,10 @@ namespace eclipse::gui::imgui {
         if (m_theme) m_theme->update();
         if (m_layout) m_layout->draw();
         renderPopups();
+                if (m_isOpened && ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left) && !ImGui::IsWindowHovered(ImGuiHoveredFlags_AnyWindow) && !ImGui::IsAnyItemHovered()) {
+            toggle();
+                }
+        
         m_insideDraw = false;
         setLayoutMode(m_queuedMode);
     }
